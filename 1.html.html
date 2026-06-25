@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Worksheet Grade 9 | Dra. Betti Erliza</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e3c72 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #1e3c72;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        nav ul li a:hover {
+            color: #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 20px 80px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .hero .description {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1em;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .edition-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .author-info {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .author-info h3 {
+            font-size: 1.4em;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+
+        .btn-chapter {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 35px;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        .btn-chapter:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.6);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            color: white;
+            font-size: 2.2em;
+            margin-bottom: 50px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-card .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        /* Structure */
+        .structure-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .structure-box h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .structure-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .structure-box ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            font-size: 1em;
+        }
+
+        .structure-box ul li:last-child {
+            border-bottom: none;
+        }
+
+        .structure-box ul li strong {
+            color: #1e3c72;
+        }
+
+        /* Chapter Grid */
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .chapter-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .chapter-number {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .chapter-card.uts .chapter-number {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+
+        .chapter-card.uas .chapter-number {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .chapter-title {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .chapter-title h3 {
+            color: #333;
+            font-size: 1em;
+            line-height: 1.5;
+        }
+
+        .chapter-card:hover .chapter-title h3 {
+            color: #1e3c72;
+        }
+
+        /* About Author */
+        .about-author {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .about-author h3 {
+            color: #1e3c72;
+            font-size: 1.6em;
+            margin-bottom: 5px;
+        }
+
+        .about-author .role {
+            color: #e74c3c;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .about-author p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1em;
+        }
+
+        .about-author .quote {
+            margin-top: 20px;
+            padding: 15px 25px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            border-radius: 10px;
+            font-style: italic;
+            font-size: 0.95em;
+        }
+
+        /* Contact */
+        .contact-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-box h3 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+
+        .contact-box p {
+            color: #555;
+            margin: 10px 0;
+            font-size: 1em;
+        }
+
+        .contact-box a {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-box a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9em;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .hero .subtitle {
+                font-size: 1em;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            nav ul li a {
+                font-size: 12px;
+            }
+
+            .section-title {
+                font-size: 1.6em;
+            }
+
+            .chapter-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang Buku</a></li>
+            <li><a href="#bab">Daftar Bab</a></li>
+            <li><a href="#penulis">Penulis</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+        <div class="edition-badge">📘 Edisi 2026</div>
+        <h1>ENGLISH WORKSHEET<br>GRADE 9</h1>
+        <p class="subtitle">Comprehensive English Learning Materials for Junior High School Students</p>
+        <p class="description">
+            Lembar kerja bahasa Inggris komprehensif untuk siswa kelas IX MTs. 
+            Membahas tuntas materi grammar, reading comprehension, dan procedure text 
+            melalui latihan-latihan interaktif yang menyenangkan dan mudah dipahami.
+        </p>
+        <div class="author-info">
+            <h3>Dra. BETTI ERLIZA</h3>
+            <p>Guru Bahasa Inggris — MTsN 6 Agam</p>
+        </div>
+        <br>
+        <a href="#bab" class="btn-chapter">📖 Lihat Daftar Bab</a>
+    </section>
+
+    <!-- Tentang Buku -->
+    <section id="tentang">
+        <h2 class="section-title">📚 Tentang Buku</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="icon">📝</div>
+                <h3>12 Bab Lengkap</h3>
+                <p>Materi tersusun sistematis dari grammar dasar hingga procedure text</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🎯</div>
+                <h3>Berbasis Latihan</h3>
+                <p>Dilengkapi worksheet dan latihan soal di setiap bab</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">💡</div>
+                <h3>Materi Kurikulum Terkini</h3>
+                <p>Sesuai dengan kurikulum yang berlaku untuk kelas IX MTs/SMP</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">✅</div>
+                <h3>UTS & UAS</h3>
+                <p>Dilengkapi evaluasi tengah semester dan akhir semester</p>
+            </div>
+        </div>
+
+        <div class="structure-box">
+            <h3>📋 Struktur Pembahasan</h3>
+            <p style="margin-bottom: 15px; color: #666;">Buku ini disusun secara sistematis dengan pembagian:</p>
+            <ul>
+                <li><strong>Bab 1–5:</strong> Materi Grammar & Expression (Hope, Wish, Pray, Suggestion, Purpose, Tenses)</li>
+                <li><strong>Bab 6:</strong> Ujian Tengah Semester (UTS) — Review Materi Bab 1–5</li>
+                <li><strong>Bab 7–8:</strong> Functional Text (Label of Drink & Medicine)</li>
+                <li><strong>Bab 9–11:</strong> Procedure Text (Food, Drink, & Manual)</li>
+                <li><strong>Bab 12:</strong> Ujian Akhir Semester (UAS) — Review Komprehensif</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Daftar Bab -->
+    <section id="bab">
+        <h2 class="section-title">📑 Daftar Bab</h2>
+        <p style="text-align: center; color: rgba(255,255,255,0.85); margin-bottom: 35px; font-size: 1.05em;">
+            Klik pada setiap bab untuk membuka materi lengkap (file .html terpisah). Semua bab akan terbuka di tab baru.
+        </p>
+        <div class="chapter-grid">
+
+            <a href="1.html" target="_blank" class="chapter-card">
+                <div class="chapter-number">BAB I</div>
+                <div class="chapter-title">
+                    <h3>Hope, Wish, and Pray</h3>
+                </div>
+            </a>
+
+            <a href="2.html" target="_blank" class="chapter-card">
+                <div class="chapter-number">BAB II</div>
+                <div class="chapter-title">
+                    <h3>Expressing Suggestion</h3>
+                </div>
+            </a>
+
+            <a href="3.html" target="_blank" class="chapter-card">
+                <div class="chapter-number">BAB III</div>
+                <div class="chapter-title">
+                    <h3>Stating the Purpose</h3>
+                </div>
+            </a>
+
+            <a href="4.html" target="_blank" class="chapter-card">
+                <div class="chapter-number">BAB IV</div>
+                <div class="chapter-title">
+                    <h3>Present Perfect Tense</h3>
+                </div>
+            </a>
+
+            <a href="5.html" target="_blank" class="chapter-card">
+                <div class="chapter-number">BAB V</div>
+                <div class="chapter-title">
+                    <h3>Past Perfect Tense</h3>
+                </div>
+            </a>
+
+            <a href="6.html" target="_blank" class="chapter-card uts">
+                <div class="chapter-number">UTS</div>
+                <div class="chapter-title">
+                    <h3>Ujian Tengah Semester — Review Materi Bab I–V</h3>
+                </div>
+            </a>
+
+            <a href="7.html" target="_blank" class="chapter-card">
+                <div class="chapter-number">BAB VII</div>
+                <div class="chapter-title">
+                    <h3>Label of Drink</h3>
+                </div>
+            </a>
+
+            <a href="8.html" target="_blank" class="chapter-card">
+                <div class="chapter-number">BAB VIII</div>
+                <div class="chapter-title">
+                    <h3>Label of Medicine</h3>
+                </div>
+            </a>
+
+            <a href="9.html" target="_blank" class="chapter-card">
+                <div class="chapter-number">BAB IX</div>
+                <div class="chapter-title">
+                    <h3>Procedure Text about Food</h3>
+                </div>
+            </a>
+
+            <a href="10.html" target="_blank" class="chapter-card">
+                <div class="chapter-number">BAB X</div>
+                <div class="chapter-title">
+                    <h3>Procedure Text about Drink</h3>
+                </div>
+            </a>
+
+            <a href="11.html" target="_blank" class="chapter-card">
+                <div class="chapter-number">BAB XI</div>
+                <div class="chapter-title">
+                    <h3>Procedure Text about Manual</h3>
+                </div>
+            </a>
+
+            <a href="12.html" target="_blank" class="chapter-card uas">
+                <div class="chapter-number">UAS</div>
+                <div class="chapter-title">
+                    <h3>Ujian Akhir Semester — Review Komprehensif</h3>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Tentang Penulis -->
+    <section id="penulis">
+        <h2 class="section-title">✍️ Tentang Penulis</h2>
+        <div class="about-author">
+            <h3>Dra. BETTI ERLIZA</h3>
+            <p class="role">Guru Bahasa Inggris — MTsN 6 Agam</p>
+            <p>
+                Penulis adalah seorang pendidik berpengalaman di bidang pengajaran bahasa Inggris 
+                untuk tingkat madrasah tsanawiyah. Buku ini disusun berdasarkan pengalaman mengajar 
+                di kelas dan kebutuhan siswa akan materi bahasa Inggris yang praktis, terstruktur, 
+                dan mudah dipahami.
+            </p>
+            <div class="quote">
+                "Learning English is not just about memorizing grammar — it's about building 
+                confidence to communicate with the world."
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak">
+        <h2 class="section-title">📬 Informasi Kontak</h2>
+        <div class="contact-box">
+            <h3>Hubungi Penulis</h3>
+            <p>Untuk informasi lebih lanjut tentang buku ini, silakan hubungi:</p>
+            <p>📧 Email: <a href="mailto:bettierliza68@gmail.com">bettierliza68@gmail.com</a></p>
+            <p>🏫 Institusi: MTsN 6 Agam</p>
+            <p>📅 Tahun Terbit: 2026</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 <strong>Dra. Betti Erliza</strong> — MTsN 6 Agam</p>
+        <p style="margin-top: 8px;">English Worksheet Grade 9 — Comprehensive English Learning Materials</p>
+        <p style="margin-top: 5px; opacity: 0.7;">Hak Cipta Dilindungi</p>
+    </footer>
+
+</body>
+</html>

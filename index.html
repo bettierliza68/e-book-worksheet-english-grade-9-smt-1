@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengembangan dan Inovasi Kurikulum | Dr. Supriadi, S.Ag., M.Pd</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background: #0d47a1;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #bbdefb;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .hero {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .book-cover {
+            height: 400px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-image: url('cover-buku.jpg');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+        
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Jika ingin menggunakan gambar sebagai background dengan teks di atasnya */
+        .book-cover.has-image {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.7) 0%, rgba(118, 75, 162, 0.7) 100%), url('cover-buku.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .book-cover .cover-text {
+            position: relative;
+            z-index: 2;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+        }
+        
+        .book-info h2 {
+            color: #1565c0;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        
+        .book-info p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .author-info {
+            background: #e3f2fd;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        
+        .author-info h3 {
+            color: #0d47a1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .section h2 {
+            color: #1565c0;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid #1e88e5;
+            padding-bottom: 0.5rem;
+        }
+        
+        .chapter-list {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .chapter-item {
+            background: #f5f5f5;
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 4px solid #1e88e5;
+            transition: all 0.3s;
+        }
+        
+        .chapter-item:hover {
+            background: #e3f2fd;
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .chapter-item.uts {
+            background: #fff3e0;
+            border-left-color: #f57c00;
+        }
+        
+        .chapter-item.uas {
+            background: #ffebee;
+            border-left-color: #e53935;
+        }
+        
+        .chapter-item a {
+            color: #1565c0;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .chapter-item a:hover {
+            color: #0d47a1;
+        }
+        
+        .chapter-number {
+            background: #1e88e5;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .chapter-item.uts .chapter-number {
+            background: #f57c00;
+        }
+        
+        .chapter-item.uas .chapter-number {
+            background: #e53935;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #43a047;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(67, 160, 71, 0.3);
+        }
+        
+        .cta-button:hover {
+            background: #2e7d32;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(67, 160, 71, 0.4);
+        }
+        
+        /* Style untuk foto penulis */
+        .author-photo {
+            width: 200px;
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .author-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Jika gambar tidak ditemukan, tampilkan placeholder */
+        .author-photo.no-image {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .author-photo.no-image::after {
+            content: "FOTO PENULIS";
+            display: block;
+        }
+        
+        footer {
+            background: #0d47a1;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        footer p {
+            margin: 0.5rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .author-photo {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Pengembangan dan Inovasi Kurikulum</h1>
+        <p>Teori, Praktik, dan Aplikasi dalam Pendidikan Islam</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang Buku</a></li>
+            <li><a href="#bab">Daftar Bab</a></li>
+            <li><a href="#penulis">Penulis</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section id="beranda" class="hero">
+            <!-- COVER BUKU - Ganti file "cover-buku.jpg" dengan gambar cover buku Anda -->
+            <div class="book-cover" style="background-image: url('cover-buku.jpg'); background-size: cover; background-position: center; position: relative;">
+                <!-- Teks akan tetap muncul di atas gambar jika gambar tidak ada atau sebagai overlay -->
+                <div class="cover-text" style="position: relative; z-index: 2; text-shadow: 2px 2px 8px rgba(0,0,0,0.8);">
+                </div>
+            </div>
+            <div class="book-info">
+                <h2>Pengembangan dan Inovasi Kurikulum</h2>
+                <p>Buku daras komprehensif untuk mahasiswa dan praktisi pendidikan. Membahas landasan teoritis pengembangan kurikulum hingga aplikasi praktis inovasi kurikulum di berbagai lembaga pendidikan Islam.</p>
+                <p><strong>Edisi Revisi 2026</strong></p>
+                <div class="author-info">
+                    <h3>Dr. Supriadi, S.Ag., M.Pd</h3>
+                    <p>Prodi S.2 PAI UIN Bukittinggi</p>
+                    <p>Email: supriadi@uinbukittinggi.ac.id</p>
+                </div>
+                <a href="#bab" class="cta-button">Lihat Daftar Bab</a>
+            </div>
+        </section>
+        
+        <section id="tentang" class="section">
+            <h2>Tentang Buku</h2>
+            <p>Buku ini dirancang sebagai pegangan utama bagi mahasiswa program studi Pendidikan Agama Islam dan praktisi pendidikan. Buku ini mengintegrasikan <strong>50% teori</strong> dan <strong>50% praktik</strong> dalam pengembangan dan inovasi kurikulum.</p>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <h3>📚 16 Bab Lengkap</h3>
+                    <p>Dari teori dasar hingga aplikasi praktis</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎯 Berbasis Praktik</h3>
+                    <p>Studi kasus nyata di lembaga pendidikan Islam</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💡 Inovatif</h3>
+                    <p>Model kurikulum terkini dan aplikatif</p>
+                </div>
+                <div class="feature-card">
+                    <h3>✅ UTS & UAS</h3>
+                    <p>Evaluasi pembelajaran terstruktur</p>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 2rem; color: #1565c0;">Struktur Pembahasan</h3>
+            <p>Buku ini disusun secara sistematis dengan pembagian:</p>
+            <ul style="margin-left: 2rem; margin-top: 1rem;">
+                <li><strong>Bab 1-7:</strong> Landasan Teoritis Pengembangan Kurikulum</li>
+                <li><strong>Bab 8:</strong> Ujian Tengah Semester (UTS)</li>
+                <li><strong>Bab 9-15:</strong> Praktik Inovasi Kurikulum di Berbagai Lembaga</li>
+                <li><strong>Bab 16:</strong> Ujian Akhir Semester (UAS)</li>
+            </ul>
+        </section>
+        
+        <section id="bab" class="section">
+            <h2>Daftar Bab</h2>
+            <p style="margin-bottom: 1.5rem;">Klik pada setiap bab untuk membuka materi lengkap (file .html terpisah). Semua bab akan terbuka di tab baru.</p>
+            
+            <div class="chapter-list">
+                <div class="chapter-item">
+                    <a href="1.html" target="_blank">
+                        <span class="chapter-number">1</span>
+                        <span>Hakikat Kurikulum, Pengembangan dan Inovasi Kurikulum</span>
+                    </a>
+                </div>
+                
+                <div class="chapter-item">
+                    <a href="2.html" target="_blank">
+                        <span class="chapter-number">2</span>
+                        <span>Landasan Filosofis dalam Pengembangan dan Inovasi Kurikulum</span>
+                    </a>
+                </div>
+                
+                <div class="chapter-item">
+                    <a href="3.html" target="_blank">
+                        <span class="chapter-number">3</span>
+                        <span>Landasan Psikologis dalam Pengembangan dan Inovasi Kurikulum</span>
+                    </a>
+                </div>
+                
+                <div class="chapter-item">
+                    <a href="4.html" target="_blank">
+                        <span class="chapter-number">4</span>
+                        <span>Landasan Sosiologis dalam Pengembangan dan Inovasi Kurikulum</span>
+                    </a>
+                </div>
+                
+                <div class="chapter-item">
+                    <a href="5.html" target="_blank">
+                        <span class="chapter-number">5</span>
+                        <span>Landasan Perkembangan IPTEK dalam Pengembangan dan Inovasi Kurikulum</span>
+                    </a>
+                </div>
+                
+                <div class="chapter-item">
+                    <a href="6.html" target="_blank">
+                        <span class="chapter-number">6</span>
+                        <span>Landasan Historis dalam Pengembangan dan Inovasi Kurikulum</span>
+                    </a>
+                </div>
+                
+                <div class="chapter-item">
+                    <a href="7.html" target="_blank">
+                        <span class="chapter-number">7</span>
+                        <span>Komponen Dasar Kurikulum</span>
+                    </a>
+                </div>
+                
+                <div class="chapter-item uts">
+                    <a href="8.html" target="_blank">
+                        <span class="chapter-number">UTS</span>
+                        <span>Ujian Tengah Semester - Review Materi Bab 1-7</span>
+                    </a>
+                </div>
+                
+                <div class="chapter-item">
+                    <a href="9.html" target="_blank">
+                        <span class="chapter-number">9</span>
+                        <span>Merancang Inovasi Kurikulum Pendidikan Umum Berbasis Syariah dan Pendidikan Islam Berbasis Sains</span>
+                    </a>
+                </div>
+                
+                <div class="chapter-item">
+                    <a href="10.html" target="_blank">
+                        <span class="chapter-number">10</span>
+                        <span>Merancang Inovasi Kurikulum MDA/TPA/TPSA</span>
+                    </a>
+                </div>
+                
+                <div class="chapter-item">
+                    <a href="11.html" target="_blank">
+                        <span class="chapter-number">11</span>
+                        <span>Merancang Inovasi Kurikulum Didikan Subuh</span>
+                    </a>
+                </div>
+                
+                <div class="chapter-item">
+                    <a href="12.html" target="_blank">
+                        <span class="chapter-number">12</span>
+                        <span>Merancang Inovasi Kurikulum Majelis Taklim</span>
+                    </a>
+                </div>
+                
+                <div class="chapter-item">
+                    <a href="13.html" target="_blank">
+                        <span class="chapter-number">13</span>
+                        <span>Merancang Inovasi Kurikulum Anti Korupsi di Madrasah</span>
+                    </a>
+                </div>
+                
+                <div class="chapter-item">
+                    <a href="14.html" target="_blank">
+                        <span class="chapter-number">14</span>
+                        <span>Merancang Inovasi Kurikulum Rumah Tahfidz Quran (RTQ)</span>
+                    </a>
+                </div>
+                
+                <div class="chapter-item">
+                    <a href="15.html" target="_blank">
+                        <span class="chapter-number">15</span>
+                        <span>Evaluasi dan Pengembangan Profesionalisme Guru dalam Inovasi Kurikulum</span>
+                    </a>
+                </div>
+                
+                <div class="chapter-item uas">
+                    <a href="16.html" target="_blank">
+                        <span class="chapter-number">UAS</span>
+                        <span>Ujian Akhir Semester - Review Komprehensif</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="penulis" class="section">
+            <h2>Tentang Penulis</h2>
+            <div style="display: grid; grid-template-columns: 200px 1fr; gap: 2rem; align-items: start;">
+                <!-- FOTO PENULIS - Ganti file "supriadi.jpg" dengan foto penulis Anda -->
+                <div class="author-photo">
+                    <img src="supriadi.jpg" alt="Dr. Supriadi, S.Ag., M.Pd" onerror="this.style.display='none'; this.parentElement.classList.add('no-image');">
+                </div>
+                <div>
+                    <h3 style="color: #1565c0; margin-bottom: 1rem;">Dr. Supriadi, S.Ag., M.Pd</h3>
+                    <p><strong>Dosen Pendidikan Agama Islam</strong></p>
+                    <p>Penulis adalah akademisi dan praktisi di bidang pendidikan Islam dengan fokus pada pengembangan dan inovasi kurikulum. Menyelesaikan studi doktoral di bidang Pendidikan Islam, aktif mengajar mata kuliah Pengembangan Kurikulum, Inovasi Pendidikan, dan Manajemen Pendidikan Islam di Program Studi S.2 PAI UIN Bukittinggi.</p>
+                    <p style="margin-top: 1rem;">Buku ini disusun berdasarkan pengalaman mengajar dan riset dalam pengembangan kurikulum di berbagai lembaga pendidikan Islam, mulai dari TPA/MDA, madrasah, hingga majelis taklim.</p>
+                    <blockquote style="margin-top: 1.5rem; padding: 1rem; border-left: 4px solid #1e88e5; background: #e3f2fd; font-style: italic;">
+                        "Inovasi kurikulum bukan sekadar perubahan, tetapi transformasi yang bermakna untuk mencetak generasi yang unggul dan berkarakter."
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+        
+        <section id="kontak" class="section">
+            <h2>Informasi Kontak</h2>
+            <p>Untuk informasi lebih lanjut tentang buku ini, silakan hubungi:</p>
+            <div style="margin-top: 1.5rem;">
+                <p><strong>Email:</strong> supriadi@uinbukittinggi.ac.id</p>
+                <p><strong>Institusi:</strong> Program Studi S.2 PAI UIN Bukittinggi</p>
+                <p><strong>Tahun Terbit:</strong> 2026</p>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 Dr. Supriadi, S.Ag., M.Pd - Prodi S.2 PAI UIN Bukittinggi</p>
+        <p>Pengembangan dan Inovasi Kurikulum: Teori, Praktik, dan Aplikasi dalam Pendidikan Islam</p>
+        <p>Hak Cipta Dilindungi</p>
+    </footer>
+</body>
+</html>
